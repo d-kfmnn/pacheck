@@ -1289,7 +1289,7 @@ static uint64_t parse_exponent () {
     assert ('0' <= ch);
     assert (ch <= '9');
     uint64_t digit = ch - '0';
-    if (res - digit < res)
+    if (UINT64_MAX - digit < res)
       parse_error ("invalid exponent");
     res += digit;
   }
@@ -1304,7 +1304,7 @@ static Term * parse_term (int not_new_allowed) {
     if(not_new_allowed && !variable) return 0;
     uint64_t exponent;
     if (token == POWER_TOKEN) {
-      if (!exponents) parse_error ("turn on exponents mode with '--exponents'");
+      if (!exponents) parse_error ("turn on exponents mode with '-e' or '--use-exponents'");
       next_token ();
       if (token != NUMBER_TOKEN)
 	      parse_error ("exponent missing after '^'");
